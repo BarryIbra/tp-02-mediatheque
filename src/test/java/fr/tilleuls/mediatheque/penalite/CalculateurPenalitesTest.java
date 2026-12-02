@@ -65,4 +65,21 @@ class CalculateurPenalitesTest {
         assertEquals(new BigDecimal("5.00"),
                 calculateur.calculer(empruntDe(TypeDocument.DVD), RETOUR_PREVU.plusDays(60)));
     }
+
+    @Test
+    void madame_lefevre_est_dans_la_tolerance_de_trois_jours() {
+        Adherent adulte = new Adherent("A-1187", "Martine Lefèvre", Categorie.ADULTE);
+        Document livre = new Document("L-0001", "Le Petit Prince", TypeDocument.LIVRE);
+        Emprunt emprunt = new Emprunt(adulte, livre,
+                LocalDate.of(2026, 9, 22), LocalDate.of(2026, 10, 13));
+
+        assertEquals(new BigDecimal("0.00"),
+                calculateur.calculer(emprunt, LocalDate.of(2026, 10, 16)));
+    }
+
+    @Test
+    void quatre_jours_de_retard_facturent_un_seul_jour() {
+        assertEquals(new BigDecimal("0.20"),
+                calculateur.calculer(empruntDe(TypeDocument.LIVRE), RETOUR_PREVU.plusDays(4)));
+    }
 }
